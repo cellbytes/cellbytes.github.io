@@ -219,9 +219,13 @@ instead empties it for a frame, which shows as a flicker. The hidden one is
 paused, not unloaded, and stays rendered at zero opacity rather than
 `display: none`, so it is ready to show on the frame it is swapped in.
 
-The intro plays with sound and controls and does not loop. It is only ever
-started from the button's click, which is the user gesture that lets a
-browser play it unmuted.
+The intro plays with sound and controls and does not loop. The button's
+click is the user gesture that lets a browser play it unmuted.
+
+`/#intro` opens the page on the intro instead, so the pitch can be linked to
+directly, and the demo is not loaded until the visitor swaps back to it.
+Without a click the browser may refuse to play it with sound; it is then left
+paused on its own controls rather than started muted, because it is narrated.
 
 ### News posts are folders
 

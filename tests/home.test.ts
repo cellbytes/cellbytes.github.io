@@ -31,6 +31,22 @@ test("the hero swaps between the demo loop and the narrated intro", async ({
   await expect(toggle).toBeVisible();
 });
 
+test("/#intro opens the hero on the narrated intro", async ({ page }) => {
+  await page.goto("/#intro");
+  const demo = page.locator("#demo-video");
+  const intro = page.locator("#intro-video");
+  await expect(intro).not.toHaveClass(/inactive/);
+  await expect(intro).toHaveJSProperty("muted", false);
+  await expect(demo).toHaveClass(/inactive/);
+
+  await page.getByRole("button", { name: "Back to the demo" }).click();
+  await expect(demo).not.toHaveClass(/inactive/);
+  await expect(intro).toHaveClass(/inactive/);
+  await expect(
+    page.getByRole("button", { name: "Show me more" }),
+  ).toBeVisible();
+});
+
 test.describe("desktop", { tag: "@desktop" }, () => {
   test.skip(({ isMobile }) => isMobile);
 

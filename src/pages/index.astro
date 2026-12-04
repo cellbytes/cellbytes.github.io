@@ -415,22 +415,53 @@ const poster = await getImage({
     "[data-video-toggle]",
   );
 
+  /**
+   * The fragment that opens the page on the narrated intro, so it can be
+   * linked to directly (`/#intro`).
+   */
+  const INTRO_HASH = "#intro";
+
   if (demo && intro && toggle) {
-    load(demo);
+    const linkedToIntro = location.hash === INTRO_HASH;
     let introLoaded = false;
+    let demoLoaded = false;
     let wanted = demo;
+
+    const loadIntro = () => {
+      if (introLoaded) return;
+      load(intro);
+      introLoaded = true;
+    };
+
+    if (linkedToIntro) {
+      // Nothing has been painted from either video yet, so the intro is shown
+      // straight away rather than after its first frame. Without a click the
+      // browser may refuse to play it with sound; it then waits on its own
+      // controls instead of falling back to muted, since it is narrated.
+      intro.classList.remove("inactive");
+      demo.classList.add("inactive");
+      demo.removeAttribute("autoplay");
+      toggle.textContent = "Back to the demo";
+      wanted = intro;
+      loadIntro();
+      intro.play().catch(() => {});
+    } else {
+      load(demo);
+      demoLoaded = true;
+    }
 
     // Both videos stay attached and the hidden one is only paused, so a swap
     // never empties an element: the incoming video is revealed once it has a
     // frame to show, and the outgoing one keeps its frame until then. The
-    // intro is narrated, so it plays once with sound and controls, and only
-    // ever starts from this click, which is what lets it play unmuted.
+    // intro is narrated, so it plays with sound and controls, which a click
+    // is what reliably allows.
     toggle.addEventListener("click", () => {
       const showIntro = intro.classList.contains("inactive");
       const [incoming, outgoing] = showIntro ? [intro, demo] : [demo, intro];
-      if (showIntro && !introLoaded) {
-        load(intro);
-        introLoaded = true;
+      if (showIntro) loadIntro();
+      if (!showIntro && !demoLoaded) {
+        load(demo);
+        demoLoaded = true;
       }
       toggle.textContent = showIntro ? "Back to the demo" : "Show me more";
       wanted = incoming;
