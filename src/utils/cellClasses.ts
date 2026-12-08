@@ -56,7 +56,14 @@ export const CELL_CLASSES: Record<SampleType, Lineage[]> = {
       dysplasia: true,
       members: [
         { name: "Proerythroblast", key: "bm_proerythroblast" },
-        { name: "Erythroblast", key: "bm_erythroblast" },
+        {
+          name: "Erythroblasts",
+          members: [
+            { name: "Basophilic", key: "bm_basophilic_erythroblast" },
+            { name: "Polychromatic", key: "bm_polychromatic_erythroblast" },
+            { name: "Orthochromatic", key: "bm_orthochromatic_erythroblast" },
+          ],
+        },
       ],
     },
     {
@@ -109,6 +116,7 @@ export const CELL_CLASSES: Record<SampleType, Lineage[]> = {
       color: OTHER,
       members: [
         { name: "Artefact", key: "bm_artefact" },
+        { name: "Mast cell", key: "bm_mast_cell" },
         { name: "Megakaryocyte", key: "bm_megakaryocyte" },
       ],
     },
@@ -171,8 +179,10 @@ export const CELL_CLASSES: Record<SampleType, Lineage[]> = {
 
 /**
  * The dysplasia features reported for each group of cell classes, mirroring the
- * dysplasia structure the application assesses. Bone marrow covers two groups
- * that a blood smear does not: erythroblasts and megakaryocytes.
+ * dysplasia structure the application assesses. Bone marrow covers three groups
+ * that a blood smear does not: erythroblasts, megakaryocytes and plasma cells.
+ * Macromegakaryocytes and plasmablasts are shown as findings of those groups
+ * although the application has no label for either.
  */
 export const DYSPLASIAS: Record<SampleType, DysplasiaRow[]> = {
   "bone-marrow": [
@@ -199,6 +209,24 @@ export const DYSPLASIAS: Record<SampleType, DysplasiaRow[]> = {
       items: [
         { name: "Separated nuclei", key: "megakaryocytes/separated_mgk" },
         { name: "Hypolobated nuclei", key: "megakaryocytes/hypolobated_mgk" },
+        {
+          name: "Macromegakaryocyte",
+          key: "megakaryocytes/macromegakaryocyte",
+        },
+        {
+          name: "Micromegakaryocyte",
+          key: "megakaryocytes/micromegakaryocyte",
+        },
+      ],
+    },
+    {
+      label: "Plasma cells",
+      items: [
+        {
+          name: "Multinucleated",
+          key: "plasma_cells/multinuclear_plasma_cell",
+        },
+        { name: "Plasmablast", key: "plasma_cells/plasmablast" },
       ],
     },
     {
