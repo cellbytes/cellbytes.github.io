@@ -181,6 +181,7 @@ export const CELL_CLASSES: Record<SampleType, Lineage[]> = {
  * The dysplasia features reported for each group of cell classes, mirroring the
  * dysplasia structure the application assesses. Bone marrow covers three groups
  * that a blood smear does not: erythroblasts, megakaryocytes and plasma cells.
+ * Neutrophil hypo- and hypersegmentation are assessed on blood smears only.
  * Macromegakaryocytes and plasmablasts are shown as findings of those groups
  * although the application has no label for either.
  */
@@ -254,6 +255,19 @@ export const DYSPLASIAS: Record<SampleType, DysplasiaRow[]> = {
         {
           name: "Auer rods",
           key: "pb_blasts_immature_granulocytes/auer_rods",
+        },
+      ],
+    },
+    {
+      label: "Mature granulocytes",
+      items: [
+        {
+          name: "Hyposegmented",
+          key: "pb_mature_granulocytes/hyposegmented_neutrophil",
+        },
+        {
+          name: "Hypersegmented",
+          key: "pb_mature_granulocytes/hypersegmented_neutrophil",
         },
       ],
     },
